@@ -1,0 +1,295 @@
+/* styles.css — Stardrift Survey's deep-space survey-desk theme: dark indigo glass panels,
+   survey-gold accents and cyan instrument light, laid over the 1280×800 canvas stage. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #04060f;
+  color: #dfe8fb;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0 10px;
+  background:
+    radial-gradient(1100px 500px at 50% -10%, rgba(64, 60, 160, 0.35), transparent 70%),
+    #04060f;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  border: 1px solid rgba(130, 170, 255, 0.28);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 4px rgba(20, 30, 70, 0.35);
+  background: #070b1d;
+}
+
+#game { display: block; }
+
+.hidden { display: none !important; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(150, 190, 255, 0.45);
+  background: rgba(16, 26, 54, 0.85);
+  color: #dfe8fb;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+button:hover:not(:disabled) { background: rgba(38, 58, 110, 0.9); border-color: rgba(190, 215, 255, 0.8); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(5, 8, 22, 0.88), rgba(5, 8, 22, 0));
+  pointer-events: none;
+}
+#hud button { pointer-events: auto; }
+.hud-left { min-width: 250px; }
+#hud-place { font-size: 16px; font-weight: 700; letter-spacing: 0.04em; color: #f2f6ff; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+#hud-charted { font-size: 12px; color: rgba(180, 205, 245, 0.9); margin-top: 2px; }
+.hud-meters { display: flex; gap: 22px; padding-top: 2px; }
+.meter { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #cfe0ff; }
+.meter-track {
+  width: 170px; height: 9px;
+  background: rgba(120, 150, 220, 0.22);
+  border: 1px solid rgba(150, 190, 255, 0.35);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.meter-fill { height: 100%; width: 100%; transition: width 0.25s ease; }
+.meter-fill.fuel { background: linear-gradient(90deg, #d9a83f, #ffd873); }
+.meter-fill.hull { background: linear-gradient(90deg, #3fae7c, #7ce8b4); }
+.meter-fill.low { background: linear-gradient(90deg, #c23b3b, #ff7a5c); }
+.hud-right { display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+#hud-cores { color: #8fd8ff; font-weight: 600; }
+#hud-fragments { color: #d9b8ff; font-weight: 600; }
+
+/* ---------- Captain's log panel ---------- */
+#log-panel {
+  position: absolute;
+  top: 74px; right: 12px;
+  width: 302px;
+  max-height: 300px;
+  background: rgba(7, 12, 30, 0.78);
+  border: 1px solid rgba(130, 170, 255, 0.25);
+  border-radius: 8px;
+  padding: 10px 12px;
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+}
+#log-panel h2 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: rgba(216, 190, 110, 0.95);
+  font-weight: 600;
+}
+#log-list, #end-log { list-style: none; margin: 0; padding: 0; }
+#log-list li, #end-log li {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(214, 228, 252, 0.92);
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(130, 170, 255, 0.14);
+}
+#log-list li:last-child, #end-log li:last-child { border-bottom: none; }
+.log-date {
+  display: inline-block;
+  margin-right: 7px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 10.5px;
+  color: rgba(150, 190, 255, 0.75);
+}
+li.log-fragment { color: #e6dcff; }
+li.log-hazard { color: #ffb4a2; }
+li.log-fuel { color: #ffe1a0; }
+li.log-cache { color: #bfe6ff; }
+
+/* ---------- Prompt & banner ---------- */
+#prompt {
+  position: absolute;
+  left: 50%; bottom: 26px;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(7, 13, 32, 0.88);
+  border: 1px solid rgba(110, 231, 255, 0.5);
+  color: #eaf7ff;
+  font-size: 14.5px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+  white-space: nowrap;
+}
+#prompt.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+#banner {
+  position: absolute;
+  left: 50%; top: 96px;
+  transform: translateX(-50%) translateY(-10px);
+  min-width: 340px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(20, 26, 58, 0.94), rgba(10, 14, 36, 0.94));
+  border: 1px solid rgba(216, 190, 110, 0.65);
+  border-radius: 10px;
+  padding: 12px 22px 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+#banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#banner-title { font-size: 17px; font-weight: 700; color: #ffd873; letter-spacing: 0.06em; }
+#banner-text { font-size: 13.5px; color: rgba(226, 238, 255, 0.95); margin-top: 3px; }
+
+/* ---------- Star-map side card ---------- */
+#map-info {
+  position: absolute;
+  top: 120px; right: 26px;
+  width: 300px;
+  background: rgba(8, 13, 34, 0.92);
+  border: 1px solid rgba(150, 190, 255, 0.4);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+}
+#map-info h3 { margin: 0 0 8px; font-size: 17px; color: #f2f6ff; }
+#map-info p { margin: 5px 0; font-size: 13px; line-height: 1.6; color: rgba(205, 222, 250, 0.92); }
+#map-info .bad { color: #ff9a8a; }
+#map-info .map-hint { color: rgba(170, 200, 245, 0.85); }
+#warp-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1405;
+  background: linear-gradient(180deg, #ffd873, #d9a83f);
+  border-color: #ffe9a8;
+}
+#warp-btn:hover:not(:disabled) { background: linear-gradient(180deg, #ffe08a, #e6ba4d); }
+#map-close-btn { width: 100%; margin-top: 8px; padding: 8px; }
+
+/* ---------- Pause ---------- */
+#pause-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(3, 5, 14, 0.55);
+}
+.pause-card {
+  font-size: 30px; font-weight: 700; letter-spacing: 0.3em; text-align: center;
+  color: #eaf2ff;
+}
+.pause-card span { display: block; margin-top: 10px; font-size: 14px; letter-spacing: 0.1em; color: rgba(190, 210, 245, 0.85); }
+
+/* ---------- Title screen ---------- */
+#title-screen {
+  position: absolute; inset: 0;
+  display: flex; align-items: center;
+  background: linear-gradient(90deg, rgba(4, 6, 18, 0.88) 0%, rgba(4, 6, 18, 0.62) 46%, rgba(4, 6, 18, 0.05) 78%);
+}
+.title-inner { width: 560px; padding: 0 56px; }
+.title-kicker { font-size: 12px; letter-spacing: 0.34em; color: rgba(216, 190, 110, 0.95); }
+#title-screen h1 {
+  margin: 10px 0 2px;
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f4f8ff;
+  text-shadow: 0 0 34px rgba(110, 160, 255, 0.45);
+}
+.title-en { font-size: 15px; letter-spacing: 0.52em; color: rgba(160, 195, 255, 0.9); }
+.title-story { margin: 20px 0 6px; font-size: 14.5px; line-height: 1.85; color: rgba(216, 230, 252, 0.94); }
+.title-goals { list-style: none; margin: 12px 0 4px; padding: 0; font-size: 13.5px; line-height: 2; color: rgba(200, 220, 250, 0.95); }
+#start-btn {
+  margin-top: 16px;
+  font-size: 18px; font-weight: 700; letter-spacing: 0.14em;
+  color: #1a1405;
+  background: linear-gradient(180deg, #ffd873, #d9a83f);
+  border-color: #ffe9a8;
+  padding: 13px 44px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(217, 168, 63, 0.35);
+}
+#start-btn:hover { background: linear-gradient(180deg, #ffe08a, #e6ba4d); }
+#best-score { margin-top: 12px; font-size: 12.5px; color: rgba(216, 190, 110, 0.9); }
+.controls {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 20px;
+  font-size: 12.5px;
+  color: rgba(185, 205, 240, 0.9);
+}
+.controls b { color: #eaf2ff; font-weight: 600; margin-right: 8px; }
+
+/* ---------- Settlement ---------- */
+#end-screen {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(3, 5, 15, 0.82);
+  backdrop-filter: blur(2px);
+}
+.end-inner {
+  display: flex; gap: 34px;
+  width: 880px; max-height: 720px;
+  background: linear-gradient(180deg, rgba(16, 22, 52, 0.97), rgba(8, 11, 30, 0.97));
+  border: 1px solid rgba(216, 190, 110, 0.5);
+  border-radius: 14px;
+  padding: 34px 40px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+}
+.end-grade-wrap { text-align: center; padding-top: 8px; }
+#end-grade {
+  font-size: 120px; font-weight: 800; line-height: 1;
+  color: #ffd873;
+  text-shadow: 0 0 44px rgba(255, 200, 80, 0.45);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.end-grade-label { margin-top: 8px; font-size: 12px; letter-spacing: 0.3em; color: rgba(200, 218, 250, 0.8); }
+.end-main { flex: 1; overflow-y: auto; padding-right: 6px; }
+.end-main h2 { margin: 2px 0 6px; font-size: 27px; color: #f4f8ff; }
+#end-remark { margin: 0 0 16px; font-size: 13.5px; line-height: 1.75; color: rgba(205, 222, 250, 0.92); }
+#end-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 18px; }
+#end-stats .stat {
+  background: rgba(30, 42, 84, 0.55);
+  border: 1px solid rgba(130, 170, 255, 0.22);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+#end-stats .stat span { display: block; font-size: 11px; color: rgba(170, 198, 245, 0.85); }
+#end-stats .stat b { font-size: 17px; color: #fff; }
+.end-main h3 { font-size: 12px; letter-spacing: 0.24em; color: rgba(216, 190, 110, 0.95); margin: 0 0 6px; }
+#end-log { max-height: 190px; overflow-y: auto; padding-right: 4px; }
+#again-btn {
+  margin-top: 18px;
+  font-size: 15px; font-weight: 700; letter-spacing: 0.1em;
+  color: #1a1405;
+  background: linear-gradient(180deg, #ffd873, #d9a83f);
+  border-color: #ffe9a8;
+  padding: 11px 30px; border-radius: 8px;
+}
+
+#foot { margin-top: 10px; font-size: 12px; color: rgba(150, 175, 220, 0.6); letter-spacing: 0.08em; }

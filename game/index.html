@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星尘测绘 · Stardrift Survey — 太空探索</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='9' width='14' height='14' rx='2' transform='rotate(45 16 16)' fill='%23d9a83f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <!-- Flight HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div id="hud-place">—</div>
+      <div id="hud-charted">—</div>
+    </div>
+    <div class="hud-meters">
+      <div class="meter">
+        <span id="hud-fuel-text">燃料 100</span>
+        <div class="meter-track"><div id="hud-fuel-bar" class="meter-fill fuel"></div></div>
+      </div>
+      <div class="meter">
+        <span id="hud-hull-text">船体 100</span>
+        <div class="meter-track"><div id="hud-hull-bar" class="meter-fill hull"></div></div>
+      </div>
+    </div>
+    <div class="hud-right">
+      <span id="hud-cores">◆ 数据核心 0</span>
+      <span id="hud-fragments">✦ 信标碎片 0 / 3</span>
+      <button id="btn-map" type="button" title="星图（M）">星图</button>
+      <button id="btn-pause" type="button" title="暂停（P）">❚❚</button>
+      <button id="btn-sound" type="button" title="声音">🔊</button>
+    </div>
+  </div>
+
+  <!-- Captain's log, flight side panel -->
+  <aside id="log-panel" class="hidden">
+    <h2>船长日志 · Captain's Log</h2>
+    <ul id="log-list"></ul>
+  </aside>
+
+  <!-- Context prompt + discovery banner -->
+  <div id="prompt"></div>
+  <div id="banner">
+    <div id="banner-title"></div>
+    <div id="banner-text"></div>
+  </div>
+
+  <!-- Star-map side card -->
+  <div id="map-info" class="hidden">
+    <div id="map-info-body"></div>
+    <button id="warp-btn" type="button" disabled>先选择目的地</button>
+    <button id="map-close-btn" type="button">返回飞行（M）</button>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause-overlay" class="hidden">
+    <div class="pause-card">已暂停<span>按 P 继续飞行</span></div>
+  </div>
+
+  <!-- Title screen -->
+  <section id="title-screen">
+    <div class="title-inner">
+      <div class="title-kicker">DEEP-SPACE SURVEY · 第玖扇区</div>
+      <h1>星尘测绘</h1>
+      <div class="title-en">STARDRIFT&nbsp;SURVEY</div>
+      <p class="title-story">
+        你是测绘船「拾星号」的船长。第玖扇区的星图还是一片空白——恒星系之间散落着
+        前代测绘队的数据核心、远古文明的遗迹，以及三块能拼出归途的信标碎片。
+        规划航线，省着燃料，把每一颗行星都画进图里，然后活着回家。
+      </p>
+      <ul class="title-goals">
+        <li>🗺&nbsp; 测绘 9 个星系的全部行星</li>
+        <li>✦&nbsp; 集齐 3 块远古信标碎片，点亮归航之门</li>
+        <li>⛽&nbsp; 燃料与船体是你的命门，别贪心，也别莽撞</li>
+      </ul>
+      <button id="start-btn" type="button">开始远航</button>
+      <div id="best-score">尚无航行记录</div>
+      <div class="controls">
+        <div><b>W A S D / 方向键</b><span>飞行</span></div>
+        <div><b>Shift / 空格</b><span>推进（耗燃料）</span></div>
+        <div><b>E</b><span>扫描 · 在绿区再按一次为精密扫描</span></div>
+        <div><b>M</b><span>星图与跃迁</span></div>
+        <div><b>P</b><span>暂停</span></div>
+        <div><b>鼠标</b><span>在星图上点选目的地</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settlement -->
+  <section id="end-screen" class="hidden">
+    <div class="end-inner">
+      <div class="end-grade-wrap">
+        <div id="end-grade">A</div>
+        <div class="end-grade-label">航行评级</div>
+      </div>
+      <div class="end-main">
+        <h2 id="end-title">远航归来</h2>
+        <p id="end-remark"></p>
+        <div id="end-stats"></div>
+        <h3>船长日志 · 全记录</h3>
+        <ul id="end-log"></ul>
+        <button id="again-btn" type="button">再来一局（R）</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="foot">星尘测绘 · Stardrift Survey — 一款离线太空探索游戏：跃迁、扫描、发现，然后回家。</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
